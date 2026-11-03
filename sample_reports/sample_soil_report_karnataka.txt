@@ -1,0 +1,27 @@
+
+======================================================================
+               SOIL HEALTH AND AGRO-TESTING LABORATORY
+                   GOVERNMENT OF KARNATAKA
+======================================================================
+Report Reference ID : KA-CKM-2026-442
+Farmer Name         : Mr. Ramesh Gowda
+Region / District   : Chikmagalur, Karnataka
+Test Date           : 30-October-2026
+Soil Classification : Red Laterite Soil
+======================================================================
+                     LABORATORY TEST READINGS
+======================================================================
+Available Nitrogen (N)    : 98.0 kg/ha
+Available Phosphorus (P)  : 30.0 kg/ha
+Available Potassium (K)   : 32.0 kg/ha
+Soil Reaction (pH)        : 6.70
+Organic Carbon (OC)       : 1.25 %
+----------------------------------------------------------------------
+                     LOCAL AGRO-CLIMATIC METRICS
+----------------------------------------------------------------------
+Ambient Temperature       : 25.0 °C
+Relative Humidity         : 60.0 %
+Annual Rainfall           : 160.0 mm
+======================================================================
+Remarks: Plantation and hill agro-climate test.
+======================================================================

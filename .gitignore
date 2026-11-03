@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/credentials.toml
+
+# Test cache
+.pytest_cache/
+
+# Large binary/generated files - keep models but skip generated docs
+AgriSage_Complete_Presentation.pptx
+AgriSage_Presentation_Viewer.html
+PROJECT_REPORT.html
+
+# Temp database (will be auto-created on first run)
+data/recommendations_history.db
+data/test_temp_history.db
+
+# Assets (extracted from pptx, not needed in repo)
+assets/
+
+# Source generator scripts (optional to exclude)
+src/generate_presentation.py
+src/generate_html_presentation.py
+src/generate_html_report.py
+src/fix_presentation.py

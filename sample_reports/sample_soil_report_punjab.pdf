@@ -1,0 +1,91 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents <<
+/Length 1774
+>>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+14 TL
+(======================================================================) '
+(               SOIL HEALTH AND AGRO-TESTING LABORATORY) '
+(                   DEPARTMENT OF AGRICULTURE) '
+(======================================================================) '
+(Report Reference ID : PB-LUD-2026-904) '
+(Farmer Name         : Sardar Harpreet Singh) '
+(Region / District   : Ludhiana, Punjab) '
+(Test Date           : 28-October-2026) '
+(Soil Classification : Alluvial Loam \(Inceptisols\)) '
+(======================================================================) '
+(                     LABORATORY TEST READINGS) '
+(======================================================================) '
+(Parameter                   Observed Value      Standard Rating) '
+(----------------------------------------------------------------------) '
+(Available Nitrogen \(N\)    : 85.0 kg/ha          Medium) '
+(Available Phosphorus \(P\)  : 52.0 kg/ha          High) '
+(Available Potassium \(K\)   : 42.0 kg/ha          Medium) '
+(Soil Reaction \(pH\)        : 6.45                Slightly Acidic) '
+(Organic Carbon \(OC\)       : 0.82 %              Medium) '
+(----------------------------------------------------------------------) '
+(                     LOCAL AGRO-CLIMATIC METRICS) '
+(----------------------------------------------------------------------) '
+(Ambient Temperature       : 24.5 ∞C) '
+(Relative Humidity         : 80.0 %) '
+(Annual Rainfall           : 220.0 mm) '
+(======================================================================) '
+(Remarks: Recommended for cereal and paddy-wheat cropping systems.) '
+(Authorized Signatory: Soil Chemist, Ludhiana Ag-Lab) '
+(======================================================================) '
+ET
+endstream
+>>
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+trailer
+<<
+/Size 5
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+2148
+%%EOF

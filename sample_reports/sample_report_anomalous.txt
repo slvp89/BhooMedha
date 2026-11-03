@@ -1,0 +1,14 @@
+
+======================================================================
+               SOIL TEST REPORT - CORRUPTED READINGS
+======================================================================
+Report Reference ID : ANOMALY-TEST-009
+Available Nitrogen (N)    : 850.0 kg/ha
+Available Phosphorus (P)  : 45.0 kg/ha
+Available Potassium (K)   : 40.0 kg/ha
+Soil Reaction (pH)        : 13.5
+Organic Carbon (OC)       : 9.8 %
+Ambient Temperature       : 55.0 °C
+Relative Humidity         : 80.0 %
+Annual Rainfall           : 200.0 mm
+======================================================================

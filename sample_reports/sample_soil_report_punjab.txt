@@ -1,0 +1,30 @@
+
+======================================================================
+               SOIL HEALTH AND AGRO-TESTING LABORATORY
+                   DEPARTMENT OF AGRICULTURE
+======================================================================
+Report Reference ID : PB-LUD-2026-904
+Farmer Name         : Sardar Harpreet Singh
+Region / District   : Ludhiana, Punjab
+Test Date           : 28-October-2026
+Soil Classification : Alluvial Loam (Inceptisols)
+======================================================================
+                     LABORATORY TEST READINGS
+======================================================================
+Parameter                   Observed Value      Standard Rating
+----------------------------------------------------------------------
+Available Nitrogen (N)    : 85.0 kg/ha          Medium
+Available Phosphorus (P)  : 52.0 kg/ha          High
+Available Potassium (K)   : 42.0 kg/ha          Medium
+Soil Reaction (pH)        : 6.45                Slightly Acidic
+Organic Carbon (OC)       : 0.82 %              Medium
+----------------------------------------------------------------------
+                     LOCAL AGRO-CLIMATIC METRICS
+----------------------------------------------------------------------
+Ambient Temperature       : 24.5 °C
+Relative Humidity         : 80.0 %
+Annual Rainfall           : 220.0 mm
+======================================================================
+Remarks: Recommended for cereal and paddy-wheat cropping systems.
+Authorized Signatory: Soil Chemist, Ludhiana Ag-Lab
+======================================================================

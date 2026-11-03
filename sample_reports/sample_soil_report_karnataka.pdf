@@ -1,0 +1,88 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents <<
+/Length 1447
+>>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+14 TL
+(======================================================================) '
+(               SOIL HEALTH AND AGRO-TESTING LABORATORY) '
+(                   GOVERNMENT OF KARNATAKA) '
+(======================================================================) '
+(Report Reference ID : KA-CKM-2026-442) '
+(Farmer Name         : Mr. Ramesh Gowda) '
+(Region / District   : Chikmagalur, Karnataka) '
+(Test Date           : 30-October-2026) '
+(Soil Classification : Red Laterite Soil) '
+(======================================================================) '
+(                     LABORATORY TEST READINGS) '
+(======================================================================) '
+(Available Nitrogen \(N\)    : 98.0 kg/ha) '
+(Available Phosphorus \(P\)  : 30.0 kg/ha) '
+(Available Potassium \(K\)   : 32.0 kg/ha) '
+(Soil Reaction \(pH\)        : 6.70) '
+(Organic Carbon \(OC\)       : 1.25 %) '
+(----------------------------------------------------------------------) '
+(                     LOCAL AGRO-CLIMATIC METRICS) '
+(----------------------------------------------------------------------) '
+(Ambient Temperature       : 25.0 ∞C) '
+(Relative Humidity         : 60.0 %) '
+(Annual Rainfall           : 160.0 mm) '
+(======================================================================) '
+(Remarks: Plantation and hill agro-climate test.) '
+(======================================================================) '
+ET
+endstream
+>>
+endobj
+xref
+0 5
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000162 00000 n 
+trailer
+<<
+/Size 5
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1821
+%%EOF
