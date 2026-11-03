@@ -1,6 +1,11 @@
-# Intelligent Crop and Fertilizer Recommendation System Using Explainable AI (XAI)
+# 🌾 AgriSage — Intelligent Crop & Fertilizer Recommendation System Using Explainable AI (XAI)
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://agrisage.streamlit.app)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Domain:** Agricultural Artificial Intelligence & Precision Farming  
+**Institution:** RNS Institute of Technology, Dept. of MCA, Bengaluru  
 
 ---
 
