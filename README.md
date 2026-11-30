@@ -74,8 +74,8 @@ Unlike single-task black-box crop scripts, BhooMedha combines **soil anomaly val
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/slvp89/AgriSage.git
-cd AgriSage
+git clone https://github.com/slvp89/BhooMedha.git
+cd BhooMedha
 pip install -r requirements.txt
 ```
 
