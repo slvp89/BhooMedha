@@ -24,6 +24,7 @@ Thumbs.db
 
 # Streamlit
 .streamlit/credentials.toml
+.streamlit/secrets.toml
 
 # Test cache
 .pytest_cache/
@@ -33,12 +34,20 @@ AgriSage_Complete_Presentation.pptx
 AgriSage_Presentation_Viewer.html
 PROJECT_REPORT.html
 
-# Temp database (will be auto-created on first run)
+# Temp databases (auto-created on first run)
 data/recommendations_history.db
 data/test_temp_history.db
+data/users_and_support.db
 
-# Assets (extracted from pptx, not needed in repo)
-assets/
+# Microsoft Word temporary lock files
+~$*.docx
+
+# Assets (skip legacy extracted files, keep active BhooMedha UI & brand images)
+assets/*
+!assets/bhumedha_logo.png
+!assets/bhumedha_logo_full.png
+!assets/agrisage_hero_smart_farming.jpg
+!assets/agrisage_workflow_impact.jpg
 
 # Source generator scripts (optional to exclude)
 src/generate_presentation.py

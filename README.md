@@ -1,8 +1,12 @@
-# 🌾 AgriSage — Intelligent Crop & Fertilizer Recommendation System Using Explainable AI (XAI)
+# 🌾 BhūMedhā (भूमेधा) — Intelligence Rooted in Nature.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://agrisage.streamlit.app)
+### AI-Powered Crop & Fertilizer Recommendation System Using Explainable AI (XAI)
+
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Streamlit](https://img.shields.io/badge/Streamlit-AgriTech%20Platform-1b5e20)](https://streamlit.io)
+
+> **Bhū (भू):** Earth, land, or soil  •  **Medhā (मेधा):** Intelligence, wisdom, or intellect  
+> **Welcome to BhūMedhā** — where agricultural wisdom meets artificial intelligence. Discover smarter crop and fertilizer recommendations through intelligent soil analysis and machine learning.
 
 **Domain:** Agricultural Artificial Intelligence & Precision Farming  
 **Institution:** RNS Institute of Technology, Dept. of MCA, Bengaluru  
@@ -94,9 +98,9 @@ Ensure Python 3.10+ is installed.
 ### 2. Run the Streamlit Application
 From the project folder, run:
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
-Open `http://localhost:8501` in your web browser.
+Open `http://localhost:8502` in your web browser.
 
 ### 3. Run Automated Unit & Integration Tests
 ```bash
@@ -110,6 +114,15 @@ To regenerate datasets and retrain the models:
 python src/data_generator.py
 python src/train.py
 ```
+
+---
+
+## 👤 Author & Developer Profile
+- **Lead Developer:** Sanjay Devaraj Hegde
+- **GitHub:** [@slvp89](https://github.com/slvp89)
+- **LinkedIn:** [sanjay-hegde](https://linkedin.com/in/sanjay-hegde-702128354)
+- **Official Contact Email:** `mid81759@gmail.com`
+- **Institution:** RNS Institute of Technology, Dept. of MCA, Bengaluru
 
 ---
 

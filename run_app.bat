@@ -1,7 +1,6 @@
 @echo off
-title Intelligent Crop and Fertilizer Recommendation System
-echo Starting Streamlit Application...
+title BhūMedhā (भूमेधा) — Intelligence Rooted in Nature
+echo Starting BhūMedhā Streamlit Application...
 cd /d "%~dp0"
 python -m streamlit run app.py
 pause
-
