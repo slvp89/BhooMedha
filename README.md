@@ -1,115 +1,103 @@
-# 🌾 BhūMedhā (भूमेधा) — Intelligence Rooted in Nature.
+<p align="center">
+  <img src="assets/bhumedha_logo_full.png" alt="BhooMedha — Intelligence Rooted in Nature" width="400" />
+</p>
 
-### AI-Powered Crop & Fertilizer Recommendation System Using Explainable AI (XAI)
+<h1 align="center">BhooMedha (BhūMedhā / भूमेधा)</h1>
+<h3 align="center">Intelligent Crop and Fertilizer Recommendation System</h3>
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-AgriTech%20Platform-1b5e20)](https://streamlit.io)
+<p align="center">
+  <em>Intelligence Rooted in Nature.</em><br/>
+  <strong>Bhū (भू):</strong> Earth, land, or soil &nbsp;•&nbsp; <strong>Medhā (मेधा):</strong> Intelligence, wisdom, or intellect
+</p>
 
-> **Bhū (भू):** Earth, land, or soil  •  **Medhā (मेधा):** Intelligence, wisdom, or intellect  
-> **Welcome to BhūMedhā** — where agricultural wisdom meets artificial intelligence. Discover smarter crop and fertilizer recommendations through intelligent soil analysis and machine learning.
-
-**Domain:** Agricultural Artificial Intelligence & Precision Farming  
-**Institution:** RNS Institute of Technology, Dept. of MCA, Bengaluru  
-
----
-
-## 📌 Executive Summary
-Agriculture demands timely, accurate, and localized decisions regarding crop selection and fertilizer management. Most existing agricultural ML tools act as opaque "black boxes" designed for a single isolated task (crop selection *or* fertilizer type), offering no transparency into *why* a particular decision was reached, failing to flag erroneous sensor readings, and ignoring the environmental carbon footprint of excess chemical applications.
-
-This system provides a unified, explainable decision-support workflow integrating:
-1. **Unsupervised Soil Anomaly Detection (Isolation Forest)** to catch erroneous/outlier readings.
-2. **Supervised Multi-Class Crop Recommendation (Random Forest Classifier)** across 22 crops with **98.86% accuracy**.
-3. **Fertilizer Classification (Random Forest Classifier)** across 10 formulations with **90.72% accuracy**.
-4. **Fertilizer Dosage Regression (Random Forest Regressor)** estimating exact required application in kg/acre ($R^2 = 0.963$, $\text{MAE} = 3.57\text{ kg/acre}$).
-5. **Explainable AI (SHAP)** delivering local game-theoretic feature attribution and verbal plain-English explanations.
-6. **Agronomic Nutrient Gap Analysis** comparing current soil metrics ($N, P, K, pH, OC$) against benchmark crop requirements.
-7. **Natural vs Chemical Allocation (INM / IPNS)** with cost (₹/acre) and carbon footprint ($\text{kg } CO_2e/\text{acre}$) comparisons.
-8. **Interactive What-If Scenario Simulator** for climate and soil amendment forecasting.
-9. **Soil Report Parser (Extended Feature)** supporting PDF and text test cards with automated regex parsing.
-10. **SQLite History Logging** for auditing and historical report downloads.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Streamlit-AgriTech%20Platform-1B5E20?logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-Random%20Forest%20%26%20IF-F7931E?logo=scikitlearn&logoColor=white" alt="Scikit-Learn" />
+  <img src="https://img.shields.io/badge/Explainable%20AI-SHAP%20TreeExplainer-2E7D32" alt="SHAP" />
+  <img src="https://img.shields.io/badge/Status-Production%20Ready-1B5E20" alt="Status" />
+</p>
 
 ---
 
-## 🏗️ System Architecture
+## 📌 Overview
+**BhooMedha (BhūMedhā / भूमेधा)** is an AI-powered agricultural decision-support platform designed to help farmers, agronomists, and Krishi Vigyan Kendras (KVKs) make accurate, transparent, and eco-friendly farming decisions.
 
-```
-                                  [ User Input ]
-                   ┌─────────────────────┴─────────────────────┐
-                   │                                           │
-         [ Manual Soil & Climate ]                  [ Soil Test Report PDF/TXT ]
-         (N, P, K, pH, OC, Temp, Hum, Rain)                     │ (pypdf + regex)
-                   │                                           ▼
-                   └──────────────────► [ Preprocessing ] ◄────┘
-                                               │
-                                               ▼
-                              ┌────────────────────────────────┐
-                              │     Isolation Forest           │ ──► [ Anomaly / Outlier Alert ]
-                              │  (Unsupervised Soil Anomaly)   │
-                              └────────────────────────────────┘
-                                               │
-                                               ▼
-                              ┌────────────────────────────────┐
-                              │ Random Forest Crop Classifier  │ ──► [ 22 Crop Classes, 98.86% Acc ]
-                              └────────────────────────────────┘
-                                               │
-                                               ▼
-                              ┌────────────────────────────────┐
-                              │  Fertilizer Type & Dosage      │ ──► [ Classifier: 90.72% Acc ]
-                              │  (RF Classifier + Regressor)   │ ──► [ Regressor: MAE 3.57 kg/acre ]
-                              └────────────────────────────────┘
-                                               │
-                                               ▼
-                              ┌────────────────────────────────┐
-                              │ Explainable AI Engine (SHAP)   │ ──► [ Local Feature Attributions ]
-                              │ (TreeExplainer Waterfall/Bars) │ ──► [ Natural Language Insights ]
-                              └────────────────────────────────┘
-                                               │
-                                               ▼
-                              ┌────────────────────────────────┐
-                              │ Agronomic Rules & IPNS Hub     │ ──► [ Nutrient Gap ΔN, ΔP, ΔK ]
-                              │ (Natural vs Chemical + Carbon) │ ──► [ Cost (₹) & Carbon (kg CO2e) ]
-                              └────────────────────────────────┘
-                                               │
-                                               ▼
-                              ┌────────────────────────────────┐
-                              │ Streamlit Interactive Web App  │ ──► [ SQLite Persistent History ]
-                              └────────────────────────────────┘
-```
+Unlike single-task black-box crop scripts, BhooMedha combines **soil anomaly validation**, **multi-class crop recommendation**, **exact fertilizer type and kg/acre dosage prediction**, **SHAP explainability**, **organic-chemical IPNS sustainability planning**, **localized Indian soil sampling guidance (12 ICAR agro-zones across 21 states and 182 districts)**, and a **Role-Based Admin Control Panel** inside one clean Streamlit web platform.
 
 ---
 
-## 📊 Model Evaluation Summary
+## ✨ Key Features
 
-| Model | Algorithm | Target Output | Performance Metric |
+### 🧠 Core AI & Machine Learning Pipeline
+- **Dual-Layer Soil Anomaly Guard (`Isolation Forest` + Biological Bounds):** Detects impossible or typo soil readings (e.g., extreme pH or NPK spikes) *before* prediction.
+- **Crop Recommendation Engine (`RandomForestClassifier`):** Ranks Top-5 suitable crops across **22 crops** with **98.86% test accuracy**.
+- **Fertilizer Type & Dosage Engine (`RandomForestClassifier` + `RandomForestRegressor`):** Predicts optimal commercial grade across **10 formulations** (**90.72% accuracy**) and exact dosage in **kg/acre** ($R^2 = 0.963$, $\text{MAE} = 3.57\text{ kg/acre}$).
+- **Explainable AI (`SHAP TreeExplainer`):** Generates exact game-theoretic local attribution charts and plain-English agronomic reasoning for every recommendation.
+- **IPNS Sustainability & Carbon Footprint Planner:** Blends 0%–70% organic amendments (FYM, Vermicompost, Neem Cake, Poultry Manure) with live CO₂e savings, cost impact (₹/acre), and Soil Organic Carbon enrichment.
+
+### 🌾 Smart Farmer & Field Advisory Tools
+- **Automated Soil Health Card Parser (PDF & TXT):** Extracts N, P, K, pH, and Organic Carbon from digital Soil Health Cards via `pypdf` + regex.
+- **Live GPS Weather & Advisory Suite:** Real-time Open-Meteo weather integration, 3-stage Split-Dosing Schedule with downloadable `.ics` phone calendar reminders, Multi-Crop Profit & ROI Comparison, What-If Soil Simulator, Soil Health Score Gauge, and Printable **Farmer Prescription PDF**.
+- **12 ICAR Agro-Ecological Zones & 182 Districts:** Covers 21 Indian states and 182 districts (including all 31 districts of Karnataka) with localized topsoil/subsoil sampling depth SOPs and **14 certified ICAR/SAU/KVK Soil Testing Labs** with direct Google Maps links.
+- **Pre-Login Discovery & Self-Service Profile:** *How BhooMedha Helps* visual guide, User Registration with State/District auto-mapping, 7-day Remember-Me (SHA-256 token-backed for non-admin users), and *My Profile* self-service updates.
+
+### 🛡️ Isolated Admin Control Panel & Governance
+- **Strict RBAC Authentication:** Salted SHA-256 password hashing separating Farmer/Agronomist views from the dedicated Admin Control Panel.
+- **Overview & Analytics PDF Export:** Live platform KPIs, top recommended crops visualization, and one-click multi-page **Admin Analytics PDF** export.
+- **User Management, Audit Logs & Support Desk:** Full SQLite recommendation history ledger (CSV export) and Support Ticket inbox with **EmailJS Strict-Mode** delivery.
+
+---
+
+## 📊 Verified Model Performance
+
+| Model | Algorithm | Scope / Target | Verified Metric |
 | :--- | :--- | :--- | :--- |
-| **Soil Anomaly Detector** | Isolation Forest | Anomaly Score (-1 outlier, 1 normal) | 2% Contamination Threshold |
-| **Crop Recommender** | Random Forest Classifier | 22 Agricultural Crop Classes | **98.86% Test Accuracy** |
-| **Fertilizer Classifier** | Random Forest Classifier | 10 Fertilizer Formulations | **90.72% Test Accuracy** |
-| **Fertilizer Regressor** | Random Forest Regressor | Required Dosage (kg/acre) | **$R^2 = 0.963$ \| $\text{MAE} = 3.57\text{ kg/acre}$** |
-| **Interpretability** | SHAP TreeExplainer | Local attributions & waterfall charts | Game-theoretic Shapley values |
+| **Soil Anomaly Detector** | Isolation Forest (150 trees) | 8 soil & climate features | 2% contamination + hard bounds |
+| **Crop Recommender** | Random Forest Classifier | 22 agricultural crops | **98.86% Test Accuracy** |
+| **Fertilizer Classifier** | Random Forest Classifier | 10 commercial grades | **90.72% Test Accuracy** |
+| **Fertilizer Dosage Regressor** | Random Forest Regressor | Dosage (kg/acre) | **$R^2 = 0.963$ \| MAE = 3.57 kg/ac** |
+| **Explainability** | SHAP TreeExplainer | Local & global attributions | Exact Shapley values |
+
+---
+
+## 🛠️ Technology Stack
+- **Language & Data:** Python 3.10+, Pandas, NumPy
+- **Machine Learning & XAI:** Scikit-Learn, SHAP, Joblib
+- **Web Interface & Reporting:** Streamlit, Matplotlib (`PdfPages`), PyPDF
+- **Persistence & Integrations:** SQLite 3, Open-Meteo Weather API, EmailJS Strict Mode
+- **Testing:** Pytest & Streamlit `AppTest`
 
 ---
 
 ## 🚀 Quick Start Guide
 
-### 1. Prerequisites
-Ensure Python 3.10+ is installed.
+### 1. Clone & Install Dependencies
+```bash
+git clone https://github.com/slvp89/AgriSage.git
+cd AgriSage
+pip install -r requirements.txt
+```
 
-### 2. Run the Streamlit Application
-From the project folder, run:
+### 2. Optional: Configure EmailJS Secrets
+Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and add your EmailJS keys (`.streamlit/secrets.toml` is gitignored).
+
+### 3. Run BhooMedha
 ```bash
 python -m streamlit run app.py
 ```
-Open `http://localhost:8502` in your web browser.
+Open `http://localhost:8502` in your browser (or double-click `run_app.bat` on Windows).
 
-### 3. Run Automated Unit & Integration Tests
+**Demo Accounts:**
+- **Farmer / User:** `farmer_demo` / `farmer123`
+- **Admin Control Panel:** `admin` / `admin123`
+
+### 4. Run Automated Tests
 ```bash
 python -m pytest tests/test_pipeline.py -v
 ```
-All 9 unit tests verify anomaly detection, crop classification, fertilizer regression, SHAP generation, PDF report parsing, and database operations.
 
-### 4. Retrain Models
-To regenerate datasets and retrain the models:
+### 5. Retrain Models (Optional)
 ```bash
 python src/data_generator.py
 python src/train.py
@@ -117,59 +105,52 @@ python src/train.py
 
 ---
 
-## 👤 Author & Developer Profile
-- **Lead Developer:** Sanjay Devaraj Hegde
-- **GitHub:** [@slvp89](https://github.com/slvp89)
-- **LinkedIn:** [sanjay-hegde](https://linkedin.com/in/sanjay-hegde-702128354)
-- **Official Contact Email:** `mid81759@gmail.com`
-- **Institution:** RNS Institute of Technology, Dept. of MCA, Bengaluru
-
----
-
-## 🌍 Sustainable Development Goal (SDG) Alignment
-- **SDG 2 (Zero Hunger):** Guides smallholder farmers to select optimal crops and balanced nutrition to maximize yield stability.
-- **SDG 12 (Responsible Consumption & Production):** Replaces excessive synthetic fertilizer dosage with balanced organic amendments, mitigating chemical runoff into water bodies.
-- **SDG 15 (Life on Land):** Rebuilds soil organic carbon, protects beneficial microbial fauna, and stops soil acidification.
-
----
-
 ## 📁 Repository Structure
-```
+```text
 intelligent_crop_fertilizer_system/
-├── app.py                     # Interactive multi-tab Streamlit dashboard
-├── requirements.txt           # Python dependencies
-├── README.md                  # Project overview and quickstart
-├── PROJECT_REPORT.md          # Comprehensive academic project report
+├── app.py                                      # Main Streamlit application & routing
+├── requirements.txt                            # Python dependencies
+├── run_app.bat                                 # One-click Windows launcher
+├── README.md                                   # Project overview & setup guide
+├── .streamlit/
+│   ├── config.toml                             # Deep forest green & cream AgriTech theme
+│   └── secrets.toml.example                    # Template for EmailJS credentials
+├── assets/                                     # BhooMedha logos & onboarding illustrations
 ├── data/
 │   ├── crop_recommendation.csv
 │   ├── fertilizer_data.csv
-│   ├── agronomy_benchmarks.json
-│   └── recommendations_history.db  # SQLite database
+│   └── agronomy_benchmarks.json
 ├── models/
+│   ├── anomaly_isolation_forest.joblib
 │   ├── crop_rf_model.joblib
 │   ├── fertilizer_cls_model.joblib
 │   ├── fertilizer_reg_model.joblib
-│   ├── anomaly_isolation_forest.joblib
 │   ├── label_encoders.joblib
 │   └── model_metrics.json
 ├── src/
-│   ├── __init__.py
-│   ├── data_generator.py      # Generates agronomic datasets
-│   ├── train.py               # ML training pipeline
-│   ├── anomaly_detector.py    # Isolation Forest & agronomic validation
-│   ├── crop_recommender.py    # Multi-class crop prediction
-│   ├── fertilizer_engine.py   # Fertilizer classification & regression
-│   ├── xai_explainer.py       # SHAP TreeExplainer visualization
-│   ├── agronomy_rules.py      # Natural vs chemical allocation, cost & carbon
-│   ├── report_parser.py       # Soil report PDF/text parser
-│   └── database.py            # SQLite history database manager
-├── sample_reports/            # Sample PDF & text test cards
-│   ├── sample_soil_report_punjab.pdf
-│   ├── sample_soil_report_punjab.txt
-│   ├── sample_soil_report_karnataka.pdf
-│   ├── sample_soil_report_karnataka.txt
-│   └── sample_report_anomalous.txt
+│   ├── data_generator.py                       # Dataset generation
+│   ├── train.py                                # Model training & evaluation
+│   ├── anomaly_detector.py                     # Isolation Forest + bounds check
+│   ├── crop_recommender.py                     # Top-5 crop recommendation engine
+│   ├── fertilizer_engine.py                    # Fertilizer grade & dosage prediction
+│   ├── xai_explainer.py                        # SHAP TreeExplainer charts & insights
+│   ├── agronomy_rules.py                       # IPNS organic-chemical split, cost & CO2e
+│   ├── advisory_features.py                    # Live weather, split-dosing, .ics, ROI & Rx PDF
+│   ├── report_parser.py                        # PDF/TXT Soil Health Card NLP parser
+│   ├── soil_guide_and_locator.py               # 12 ICAR zones, 182 districts & 14 labs
+│   ├── auth_and_support.py                     # RBAC, Remember-Me tokens, Profile & EmailJS
+│   ├── database.py                             # SQLite recommendation history ledger
+│   └── ui_components.py                        # BhooMedha branding & Admin Analytics PDF
+├── sample_reports/                             # Sample PDF/TXT Soil Health Cards
 └── tests/
-    └── test_pipeline.py       # Comprehensive pytest suite
+    └── test_pipeline.py                        # Automated Pytest verification suite
 ```
 
+---
+
+## 👤 Author
+**Sanjay Devaraj Hegde**  
+Dept. of MCA, RNS Institute of Technology, Bengaluru
+- GitHub: [@slvp89](https://github.com/slvp89)
+- LinkedIn: [sanjay-hegde](https://linkedin.com/in/sanjay-hegde-702128354)
+- Email: `mid81759@gmail.com`
