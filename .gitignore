@@ -29,7 +29,9 @@ Thumbs.db
 # Test cache
 .pytest_cache/
 
-# Large binary/generated files - keep models but skip generated docs
+# Large binary/generated files & academic reports - keep local only, not in repo
+*.docx
+PROJECT_REPORT.md
 AgriSage_Complete_Presentation.pptx
 AgriSage_Presentation_Viewer.html
 PROJECT_REPORT.html
