@@ -31,6 +31,7 @@ Thumbs.db
 
 # Large binary/generated files & academic reports - keep local only, not in repo
 *.docx
+*.pptx
 PROJECT_REPORT.md
 AgriSage_Complete_Presentation.pptx
 AgriSage_Presentation_Viewer.html

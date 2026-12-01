@@ -2,7 +2,7 @@
   <img src="assets/bhumedha_logo_full.png" alt="BhooMedha — Intelligence Rooted in Nature" width="400" />
 </p>
 
-<h1 align="center">BhooMedha (BhūMedhā / भूमेधा)</h1>
+<h1 align="center">BhooMedha (भूमेधा)</h1>
 <h3 align="center">Intelligent Crop and Fertilizer Recommendation System</h3>
 
 <p align="center">
@@ -21,7 +21,7 @@
 ---
 
 ## 📌 Overview
-**BhooMedha (BhūMedhā / भूमेधा)** is an AI-powered agricultural decision-support platform designed to help farmers, agronomists, and Krishi Vigyan Kendras (KVKs) make accurate, transparent, and eco-friendly farming decisions.
+**BhooMedha (भूमेधा)** is an AI-powered agricultural decision-support platform designed to help farmers, agronomists, and Krishi Vigyan Kendras (KVKs) make accurate, transparent, and eco-friendly farming decisions.
 
 Unlike single-task black-box crop scripts, BhooMedha combines **soil anomaly validation**, **multi-class crop recommendation**, **exact fertilizer type and kg/acre dosage prediction**, **SHAP explainability**, **organic-chemical IPNS sustainability planning**, **localized Indian soil sampling guidance (12 ICAR agro-zones across 21 states and 182 districts)**, and a **Role-Based Admin Control Panel** inside one clean Streamlit web platform.
 
@@ -37,8 +37,9 @@ Unlike single-task black-box crop scripts, BhooMedha combines **soil anomaly val
 - **IPNS Sustainability & Carbon Footprint Planner:** Blends 0%–70% organic amendments (FYM, Vermicompost, Neem Cake, Poultry Manure) with live CO₂e savings, cost impact (₹/acre), and Soil Organic Carbon enrichment.
 
 ### 🌾 Smart Farmer & Field Advisory Tools
+- **Smart Crop Water Supply & Irrigation Planner (ICAR / FAO-56):** Calculates seasonal crop water needs (`mm`), rainfall credit, exact Liters/cycle by farm area (acres), precision method efficiency (*Drip, Micro-Sprinkler, Sprinkler, AWD, Furrow* vs. *Flood*), water saved, and 4-stage critical watering schedules across all **22 crops**.
 - **Automated Soil Health Card Parser (PDF & TXT):** Extracts N, P, K, pH, and Organic Carbon from digital Soil Health Cards via `pypdf` + regex.
-- **Live GPS Weather & Advisory Suite:** Real-time Open-Meteo weather integration, 3-stage Split-Dosing Schedule with downloadable `.ics` phone calendar reminders, Multi-Crop Profit & ROI Comparison, What-If Soil Simulator, Soil Health Score Gauge, and Printable **Farmer Prescription PDF**.
+- **Live GPS Weather & Advisory Suite:** Real-time Open-Meteo weather integration, 3-stage Split-Dosing Schedule with downloadable `.ics` phone calendar reminders (fertilizer + critical irrigation alerts), Multi-Crop Profit & ROI Comparison, What-If Soil Simulator, Soil Health Score Gauge, and Printable **Farmer Prescription PDF**.
 - **12 ICAR Agro-Ecological Zones & 182 Districts:** Covers 21 Indian states and 182 districts (including all 31 districts of Karnataka) with localized topsoil/subsoil sampling depth SOPs and **14 certified ICAR/SAU/KVK Soil Testing Labs** with direct Google Maps links.
 - **Pre-Login Discovery & Self-Service Profile:** *How BhooMedha Helps* visual guide, User Registration with State/District auto-mapping, 7-day Remember-Me (SHA-256 token-backed for non-admin users), and *My Profile* self-service updates.
 

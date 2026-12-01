@@ -483,7 +483,7 @@ class AuthAndSupportManager:
             data=data,
             headers={
                 "Content-Type": "application/json",
-                "User-Agent": "BhuMedha-Support/1.0"
+                "User-Agent": "BhooMedha-Support/1.0"
             }
         )
         try:
@@ -548,7 +548,7 @@ class AuthAndSupportManager:
                 msg = MIMEMultipart()
                 msg["From"] = user or sender_email
                 msg["To"] = target_admin_email
-                msg["Subject"] = f"[BhūMedhā Support] [{category}] {subject}"
+                msg["Subject"] = f"[BhooMedha Support] [{category}] {subject}"
                 msg["Reply-To"] = sender_email
 
                 body_content = f"""

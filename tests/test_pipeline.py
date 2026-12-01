@@ -131,7 +131,7 @@ def test_database_logging(sample_soil):
     db_path = os.path.join(base_dir, "data", "test_temp_history.db")
     if os.path.exists(db_path):
         os.remove(db_path)
-        
+
     db = HistoryDatabase(db_path)
     rec_id = db.insert_record({
         **sample_soil,
@@ -150,4 +150,36 @@ def test_database_logging(sample_soil):
     
     if os.path.exists(db_path):
         os.remove(db_path)
+
+
+def test_crop_irrigation_planner():
+    """Verify ICAR / FAO-56 water supply & irrigation planner covers all 22 crops cleanly."""
+    from src.advisory_features import CROP_IRRIGATION_DB, calculate_crop_irrigation_plan
+
+    assert len(CROP_IRRIGATION_DB) == 22
+    plan_1ac = calculate_crop_irrigation_plan(
+        crop_key="coffee",
+        rainfall_mm=220.0,
+        temperature_c=24.0,
+        humidity_pct=78.0,
+        farm_acres=1.0,
+        organic_carbon=0.9,
+    )
+    plan_2ac = calculate_crop_irrigation_plan(
+        crop_key="coffee",
+        rainfall_mm=220.0,
+        temperature_c=24.0,
+        humidity_pct=78.0,
+        farm_acres=2.0,
+        organic_carbon=0.9,
+    )
+    assert plan_1ac["net_irrigation_mm"] > 0
+    assert plan_1ac["liters_per_day"] > 0
+    assert plan_1ac["peak_liters_per_day"] >= plan_1ac["liters_per_day"]
+    assert plan_1ac["water_saved_pct"] > 0
+    assert len(plan_1ac["stage_schedule"]) == 4
+    assert all(s["liters_per_day"] > 0 for s in plan_1ac["stage_schedule"])
+    assert sum(s["share_pct"] for s in plan_1ac["stage_schedule"]) == 100
+    assert abs(plan_2ac["total_liters_season"] - 2 * plan_1ac["total_liters_season"]) <= 2
+
 

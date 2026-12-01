@@ -558,12 +558,12 @@ def render_how_agrisage_helps(base_dir: str, on_get_started=None):
     # 1. Hero Section
     h_c1, h_c2 = st.columns([1.1, 1], gap="large")
     with h_c1:
-        st.markdown("### 🌾 How BhūMedhā (भूमेधा) Helps Smart Farming")
+        st.markdown("### 🌾 How BhooMedha (भूमेधा) Helps Smart Farming")
         st.markdown("""
 <p style="font-size: 1.0rem; color: #2d3748; line-height: 1.65; margin-bottom: 14px;">
 <b>Bhū (भू)</b> means Earth and <b>Medhā (मेधा)</b> means Intelligence — <i>Intelligence Rooted in Nature.</i>
 Every season, farmers lose yield and income due to <b>blanket Urea overuse</b>, <b>mismatched crop selection</b>,
-and <b>unverified soil test errors</b>. <b>BhūMedhā</b> turns your soil report and local climate into a clear,
+and <b>unverified soil test errors</b>. <b>BhooMedha</b> turns your soil report and local climate into a clear,
 scientific, and eco-friendly action plan in seconds.
 </p>
 <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
@@ -608,9 +608,9 @@ scientific, and eco-friendly action plan in seconds.
 </div>
 """, unsafe_allow_html=True)
 
-    # 3. Traditional Guesswork vs BhūMedhā Smart Precision
+    # 3. Traditional Guesswork vs BhooMedha Smart Precision
     st.markdown("---")
-    st.markdown("### ⚖️ Traditional Guesswork vs. BhūMedhā Smart AI")
+    st.markdown("### ⚖️ Traditional Guesswork vs. BhooMedha Smart AI")
 
     cmp_c1, cmp_c2 = st.columns([1.05, 1.1], gap="large")
     with cmp_c1:
@@ -625,22 +625,22 @@ scientific, and eco-friendly action plan in seconds.
 <div class="metric-card" style="border-left-color:#c62828; background:#fff8f8; margin-bottom:10px;">
 <b style="color:#b71c1c;">❌ Problem 1: Uniform Blanket Fertilization</b>
 <p style="margin:4px 0 0 0; font-size:0.88rem; color:#374151;">Applying excess Urea wastes money, burns roots, and pollutes groundwater.<br/>
-<b style="color:#1b5e20;">✅ BhūMedhā Solution:</b> Predicts exact fertilizer grade, kg/acre dosage, and a 3-stage split schedule (Basal → Vegetative → Flowering).</p>
+<b style="color:#1b5e20;">✅ BhooMedha Solution:</b> Predicts exact fertilizer grade, kg/acre dosage, and a 3-stage split schedule (Basal → Vegetative → Flowering).</p>
 </div>
 <div class="metric-card" style="border-left-color:#ef6c00; background:#fffbf2; margin-bottom:10px;">
 <b style="color:#e65100;">❌ Problem 2: Faulty Sensor or Lab Card Typos</b>
 <p style="margin:4px 0 0 0; font-size:0.88rem; color:#374151;">A single decimal typo (e.g., pH 1.5 or N 890) can ruin crop advice.<br/>
-<b style="color:#1b5e20;">✅ BhūMedhā Solution:</b> Dual-layer <b>Isolation Forest Anomaly Guard</b> automatically catches corrupted soil readings before inference.</p>
+<b style="color:#1b5e20;">✅ BhooMedha Solution:</b> Dual-layer <b>Isolation Forest Anomaly Guard</b> automatically catches corrupted soil readings before inference.</p>
 </div>
 <div class="metric-card" style="border-left-color:#1565c0; background:#f4f9ff; margin-bottom:10px;">
 <b style="color:#0d47a1;">❌ Problem 3: "Black-Box" Recommendations</b>
 <p style="margin:4px 0 0 0; font-size:0.88rem; color:#374151;">Farmers hesitate to trust AI if it cannot explain why a crop was chosen.<br/>
-<b style="color:#1b5e20;">✅ BhūMedhā Solution:</b> <b>Explainable AI (SHAP)</b> shows clear charts and plain-English reasons for every crop and dosage decision.</p>
+<b style="color:#1b5e20;">✅ BhooMedha Solution:</b> <b>Explainable AI (SHAP)</b> shows clear charts and plain-English reasons for every crop and dosage decision.</p>
 </div>
 <div class="metric-card" style="border-left-color:#2e7d32; background:#f1f8e9; margin-bottom:0;">
 <b style="color:#1b5e20;">❌ Problem 4: Declining Soil Carbon & High Emissions</b>
 <p style="margin:4px 0 0 0; font-size:0.88rem; color:#374151;">Chemical-only farming depletes soil organic matter over time.<br/>
-<b style="color:#1b5e20;">✅ BhūMedhā Solution:</b> <b>Natural vs Chemical (IPNS)</b> blends Vermicompost, FYM, or Neem Cake—quantifying ₹/acre cost and kg CO₂e saved.</p>
+<b style="color:#1b5e20;">✅ BhooMedha Solution:</b> <b>Natural vs Chemical (IPNS)</b> blends Vermicompost, FYM, or Neem Cake—quantifying ₹/acre cost and kg CO₂e saved.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -673,7 +673,7 @@ scientific, and eco-friendly action plan in seconds.
 """, unsafe_allow_html=True)
 
     # 5. Who Benefits Most?
-    st.markdown("### 👥 Who Benefits Most from BhūMedhā?")
+    st.markdown("### 👥 Who Benefits Most from BhooMedha?")
     st.markdown("""
 <div class="admin-kpi-grid">
 <div class="metric-card" style="border-left-color:#2e7d32; background:#ffffff;">
@@ -837,8 +837,8 @@ def render_about_section(unlocked_hint: bool = False):
     module_heading = "🧠 Core Intelligence Modules (Unlocked After Login):" if unlocked_hint else "🧠 Core Intelligence Modules:"
     with p_c1:
         st.markdown(f"""
-#### 🌾 BhūMedhā (भूमेधा) — Intelligence Rooted in Nature.
-**BhūMedhā** (*Bhū* = Earth/Soil, *Medhā* = Intelligence/Wisdom) is an AI-powered agricultural decision-support platform integrating **Machine Learning and Explainable AI (XAI)**
+#### 🌾 BhooMedha (भूमेधा) — Intelligence Rooted in Nature.
+**BhooMedha** (*Bhū* = Earth/Soil, *Medhā* = Intelligence/Wisdom) is an AI-powered agricultural decision-support platform integrating **Machine Learning and Explainable AI (XAI)**
 to eliminate fertilizer mismanagement, restore biological soil health, and optimize crop yields across India's diverse agro-ecological zones.
 
 ##### {module_heading}
@@ -939,7 +939,7 @@ def generate_admin_analytics_pdf(
         )
         bg.add_patch(banner)
         bg.text(
-            0.075, 0.948, "BhūMedhā — Admin Platform Analytics Report",
+            0.075, 0.948, "BhooMedha — Admin Platform Analytics Report",
             fontsize=15, fontweight="bold", color="white", va="center"
         )
         bg.text(
@@ -1082,7 +1082,7 @@ def generate_admin_analytics_pdf(
         bg.plot([0.05, 0.95], [0.052, 0.052], color="#cbd5e1", linewidth=0.9)
         bg.text(
             0.05, 0.035,
-            "BhūMedhā — Intelligence Rooted in Nature.  |  System Administrator Analytics Export",
+            "BhooMedha — Intelligence Rooted in Nature.  |  System Administrator Analytics Export",
             fontsize=7.5, color="#64748b", va="center"
         )
         bg.text(
@@ -1124,7 +1124,7 @@ def render_admin_section(section: str, auth_mgr, db, models_dir: str, emailjs_co
             st.download_button(
                 "📄 Download Analytics Report (PDF)",
                 data=pdf_bytes,
-                file_name=f"bhumedha_admin_analytics_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf",
+                file_name=f"bhoomedha_admin_analytics_{datetime.now().strftime('%Y%m%d_%H%M')}.pdf",
                 mime="application/pdf",
                 type="primary",
                 use_container_width=True,
@@ -1370,7 +1370,7 @@ def render_admin_section(section: str, auth_mgr, db, models_dir: str, emailjs_co
                 st.download_button(
                     "📥 Export Filtered Audit Log (CSV)",
                     data=audit_df.to_csv(index=False).encode("utf-8"),
-                    file_name="bhumedha_admin_audit_records.csv",
+                    file_name="bhoomedha_admin_audit_records.csv",
                     mime="text/csv",
                     use_container_width=True
                 )
@@ -1540,7 +1540,7 @@ def render_support_info_and_legal():
 <div class="agrisage-footer-top">
 <div class="agrisage-footer-grid">
 <div>
-<div class="agrisage-footer-title">🌾 BhūMedhā (भूमेधा) — Intelligence Rooted in Nature.</div>
+<div class="agrisage-footer-title">🌾 BhooMedha (भूमेधा) — Intelligence Rooted in Nature.</div>
 <p class="agrisage-footer-sub">
 AI-Powered Crop &amp; Fertilizer Recommendation System powered by Random Forest, Isolation Forest, and SHAP Explainable AI (XAI) for sustainable, data-driven farming.
 </p>
@@ -1578,9 +1578,9 @@ AI-Powered Crop &amp; Fertilizer Recommendation System powered by Random Forest,
         with leg_c1:
             st.markdown("""
 **⚖️ Terms of Use**
-- BhūMedhā (भूमेधा) is provided for educational, research, and agricultural decision-support use.
+- BhooMedha (भूमेधा) is provided for educational, research, and agricultural decision-support use.
 - Users agree not to misuse automated endpoints or upload malformed files intended to disrupt service availability.
-- All software architecture, branding, and documentation are © 2026 BhūMedhā.
+- All software architecture, branding, and documentation are © 2026 BhooMedha.
 """)
         with leg_c2:
             st.markdown("""
@@ -1668,7 +1668,7 @@ def render_app_footer(key_prefix: str = "app"):
         }
         bar.innerHTML = `
             <div>
-                <b>&copy; 2026 BhūMedhā (भूमेधा).</b> All rights reserved.
+                <b>&copy; 2026 BhooMedha (भूमेधा).</b> All rights reserved.
             </div>
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 <span class="agrisage-status-pill"><span class="agrisage-dot"></span>System Online</span>

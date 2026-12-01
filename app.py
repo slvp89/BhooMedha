@@ -77,7 +77,10 @@ from src.advisory_features import (
     build_dated_schedule,
     generate_schedule_ics,
     build_multilingual_advisory,
-    generate_prescription_pdf
+    generate_prescription_pdf,
+    CROP_IRRIGATION_DB,
+    IRRIGATION_METHOD_EFFICIENCY,
+    calculate_crop_irrigation_plan
 )
 
 LOGO_PATH = os.path.join(BASE_DIR, "assets", "bhumedha_logo.png")
@@ -94,7 +97,7 @@ def _load_logo_data_uri(path: str) -> str:
 LOGO_DATA_URI = _load_logo_data_uri(LOGO_PATH)
 LOGO_FULL_DATA_URI = _load_logo_data_uri(LOGO_FULL_PATH) or LOGO_DATA_URI
 LOGO_BANNER_IMG = (
-    f'<img src="{LOGO_DATA_URI}" alt="BhūMedhā Logo" '
+    f'<img src="{LOGO_DATA_URI}" alt="BhooMedha Logo" '
     f'style="width:62px; height:62px; object-fit:contain; background:#ffffff; padding:3px; '
     f'border:1px solid #c8e6c9; border-radius:13px; box-shadow:0 3px 10px rgba(27,94,32,0.16); flex-shrink:0;" />'
     if LOGO_DATA_URI else ""
@@ -105,12 +108,12 @@ LOGO_SIDEBAR_HTML = (
     f'style="width:100%; height:auto; display:block; border-radius:12px; '
     f'border:1px solid #d6e4d8; box-shadow:0 2px 8px rgba(27,94,32,0.10);" />'
     f'</div>'
-    if LOGO_FULL_DATA_URI else "### 🌾 **BhūMedhā (भूमेधा)**"
+    if LOGO_FULL_DATA_URI else "### 🌾 **BhooMedha (भूमेधा)**"
 )
 
 # Page configuration (Production / Hosting Metadata)
 st.set_page_config(
-    page_title="BhūMedhā (भूमेधा) | Intelligence Rooted in Nature",
+    page_title="BhooMedha (भूमेधा) | Intelligence Rooted in Nature",
     page_icon=LOGO_PATH if os.path.exists(LOGO_PATH) else "🌾",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -118,10 +121,10 @@ st.set_page_config(
         "Get Help": "mailto:mid81759@gmail.com",
         "Report a bug": "https://github.com/slvp89",
         "About": (
-            "**BhūMedhā (भूमेधा)** — *Intelligence Rooted in Nature.*\n\n"
+            "**BhooMedha (भूमेधा)** — *Intelligence Rooted in Nature.*\n\n"
             "AI-Powered Crop & Fertilizer Recommendation System Using Explainable AI (XAI).\n\n"
             "Developed by **Sanjay Devaraj Hegde**.\n\n"
-            "© 2026 BhūMedhā. All rights reserved."
+            "© 2026 BhooMedha. All rights reserved."
         )
     }
 )
@@ -403,7 +406,7 @@ if st.session_state.auth_user is None and not _skip_auto_cookie_login:
 if st.session_state.auth_user is None:
     PORTAL_PAGES = [
         "🔐 Sign In / Register",
-        "🌾 How BhūMedhā Helps",
+        "🌾 How BhooMedha Helps",
         "🧪 Soil Sampling Guide",
         "📍 Find Nearest Soil Test Lab",
         "📬 Help & Support Desk",
@@ -439,7 +442,7 @@ if st.session_state.auth_user is None:
 <div style="display:flex; align-items:center; gap:16px;">
 {LOGO_BANNER_IMG}
 <div>
-<div class="main-header">BhūMedhā <span style="font-size:1.2rem; font-weight:700; color:#2e7d32;">(भूमेधा)</span></div>
+<div class="main-header">BhooMedha <span style="font-size:1.2rem; font-weight:700; color:#2e7d32;">(भूमेधा)</span></div>
 <div class="sub-header"><b>Intelligence Rooted in Nature.</b> &bull; AI-Powered Crop &amp; Fertilizer Recommendation System</div>
 </div>
 </div>
@@ -452,7 +455,7 @@ if st.session_state.auth_user is None:
     if active_portal == "🔐 Sign In / Register":
         st.markdown("### 🔐 Account Access Portal")
         st.markdown(
-            "Welcome to **BhūMedhā (भूमेधा)** — where agricultural wisdom meets artificial intelligence. "
+            "Welcome to **BhooMedha (भूमेधा)** — where agricultural wisdom meets artificial intelligence. "
             "Discover smarter crop and fertilizer recommendations through intelligent soil analysis and machine learning."
         )
 
@@ -513,7 +516,7 @@ Everything you need for data-driven crop planning, balanced fertilization, and s
                             key="login_pass_input"
                         )
                         l_remember = st.checkbox("Keep me signed in on this browser (7 days)", value=False)
-                        l_sub = st.form_submit_button("🚀 Log In to BhūMedhā", type="primary", use_container_width=True)
+                        l_sub = st.form_submit_button("🚀 Log In to BhooMedha", type="primary", use_container_width=True)
 
                         if l_sub:
                             if not l_user.strip() or not l_pass.strip():
@@ -628,7 +631,7 @@ Everything you need for data-driven crop planning, balanced fertilization, and s
                                 else:
                                     st.error(f"❌ {status_msg}")
 
-    elif active_portal == "🌾 How BhūMedhā Helps":
+    elif active_portal == "🌾 How BhooMedha Helps":
         render_how_agrisage_helps(
             base_dir=BASE_DIR,
             on_get_started=lambda: navigate_portal("🔐 Sign In / Register")
@@ -702,7 +705,7 @@ if is_admin:
 <div style="display:flex; align-items:center; gap:16px;">
 {LOGO_BANNER_IMG}
 <div>
-<div class="main-header" style="color: #1b5e20;">BhūMedhā <span style="font-size:1.15rem; color:#2e7d32;">(भूमेधा)</span> — Admin Control Panel</div>
+<div class="main-header" style="color: #1b5e20;">BhooMedha <span style="font-size:1.15rem; color:#2e7d32;">(भूमेधा)</span> — Admin Control Panel</div>
 <div class="sub-header">Platform Administration &amp; Governance &bull; Signed in as <b>{u['full_name']}</b></div>
 </div>
 </div>
@@ -731,6 +734,7 @@ CORE_PAGES = [
     "🌱 Recommendation Studio",
     "🔍 Explainable AI (SHAP)",
     "⚖️ Natural vs Chemical",
+    "💧 Water & Irrigation",
     "🧪 What-If Simulator",
     "📜 History & Export"
 ]
@@ -847,7 +851,7 @@ st.markdown(f"""
 <div style="display:flex; align-items:center; gap:16px;">
 {LOGO_BANNER_IMG}
 <div>
-<div class="main-header">BhūMedhā <span style="font-size:1.15rem; font-weight:700; color:#2e7d32;">(भूमेधा)</span> — AI Crop &amp; Fertilizer System</div>
+<div class="main-header">BhooMedha <span style="font-size:1.15rem; font-weight:700; color:#2e7d32;">(भूमेधा)</span> — AI Crop &amp; Fertilizer System</div>
 <div class="sub-header"><b>Intelligence Rooted in Nature.</b> &bull; <b>{u['full_name']}</b> ({u['role']}){_region_suffix}</div>
 </div>
 </div>
@@ -1064,6 +1068,14 @@ if active_page == "🌱 Recommendation Studio":
             organic_percentage=50.0,
             organic_source="Vermicompost"
         )
+        irrigation_plan = calculate_crop_irrigation_plan(
+            crop_key=crop_data["primary_crop"],
+            rainfall_mm=res["soil"]["rainfall"],
+            temperature_c=res["soil"]["temperature"],
+            humidity_pct=res["soil"]["humidity"],
+            farm_acres=1.0,
+            organic_carbon=res["soil"]["organic_carbon"],
+        )
 
         # Multilingual Farmer Advisory Summary (English / Kannada / Hindi)
         adv_lang = st.radio(
@@ -1081,6 +1093,11 @@ if active_page == "🌱 Recommendation Studio":
             nutrient_gap=fert_data["nutrient_gap"],
             net_profit_inr=primary_net_profit,
             language=adv_lang,
+            irrigation_plan=irrigation_plan,
+        )
+        water_html = (
+            f'<div><b>💧 {adv_box["water_label"]}:</b> {adv_box["water_value"]}</div>'
+            if adv_box.get("water_value") else ""
         )
         profit_html = f'<div style="margin-top:6px; font-weight:700; color:#e65100;">💰 {adv_box["profit_line"]}</div>' if adv_box["profit_line"] else ""
         st.markdown(f"""
@@ -1089,6 +1106,7 @@ if active_page == "🌱 Recommendation Studio":
 <div style="font-size:0.94rem; color:#1f2937; line-height:1.7;">
 <div><b>{adv_box['crop_label']}:</b> {adv_box['crop_value']}</div>
 <div><b>{adv_box['fert_label']}:</b> {adv_box['fert_value']}</div>
+{water_html}
 <div><b>{adv_box['soil_label']}:</b> {adv_box['soil_value']}</div>
 {profit_html}
 <div style="margin-top:8px; color:#374151; font-size:0.88rem;">💡 {adv_box['tip']}</div>
@@ -1167,6 +1185,8 @@ if active_page == "🌱 Recommendation Studio":
             fert_name=fert_data["recommended_fertilizer"],
             dated_schedule=dated_schedule,
             sample_note=sample_label,
+            irrigation_plan=irrigation_plan,
+            sowing_date=sowing_dt,
         )
         pdf_bytes = generate_prescription_pdf(
             farmer_name=u["full_name"],
@@ -1180,6 +1200,7 @@ if active_page == "🌱 Recommendation Studio":
             roi_rows=roi_rows,
             inm_plan=inm_snapshot,
             logo_path=LOGO_PATH,
+            irrigation_plan=irrigation_plan,
         )
 
         with cal_c2:
@@ -1187,7 +1208,7 @@ if active_page == "🌱 Recommendation Studio":
             st.download_button(
                 "📲 Download Calendar (.ics)",
                 data=ics_content,
-                file_name=f"bhumedha_schedule_{crop_data['primary_crop']}.ics",
+                file_name=f"bhoomedha_schedule_{crop_data['primary_crop']}.ics",
                 mime="text/calendar",
                 use_container_width=True,
             )
@@ -1196,7 +1217,7 @@ if active_page == "🌱 Recommendation Studio":
             st.download_button(
                 "📥 Download Advisory PDF",
                 data=pdf_bytes,
-                file_name=f"BhuMedha_Prescription_{crop_data['primary_crop']}.pdf",
+                file_name=f"BhooMedha_Prescription_{crop_data['primary_crop']}.pdf",
                 mime="application/pdf",
                 type="primary",
                 use_container_width=True,
@@ -1215,14 +1236,39 @@ if active_page == "🌱 Recommendation Studio":
         sched_cards.append("</div>")
         st.markdown("\n".join(sched_cards), unsafe_allow_html=True)
 
-        # Quick action links to explore SHAP & IPNS directly from results
-        q1, q2, q3 = st.columns(3)
+        # Smart Crop Water Supply & Irrigation Advisory right inside Recommendation Studio
+        st.markdown(f"#### 💧 Crop Water Supply & Irrigation Plan ({crop_data['primary_crop_display']} — per Acre)")
+        w_k1, w_k2, w_k3, w_k4 = st.columns(4)
+        w_k1.metric("Daily Water Needed", f"{irrigation_plan['liters_per_day']:,} L / day", f"Peak stage: {irrigation_plan['peak_liters_per_day']:,} L/day")
+        w_k2.metric("Net Irrigation Needed", f"{irrigation_plan['net_irrigation_mm']} mm", f"Rain credit: -{irrigation_plan['effective_rainfall_mm']} mm")
+        w_k3.metric("Recommended Method", irrigation_plan["selected_method"], f"Every {irrigation_plan['interval_days']} days • {irrigation_plan['liters_per_cycle']:,} L/cycle")
+        w_k4.metric("Water Saved vs Flood", f"{irrigation_plan['water_saved_pct']}%", f"{irrigation_plan['water_saved_liters']:,} L / season saved")
+
+        water_stage_df = pd.DataFrame([
+            {
+                "Growth Stage": s["stage"],
+                "Window": s["day_window"],
+                "Priority": s["priority"],
+                "Liters / Day": f"{s['liters_per_day']:,} L/day",
+                "Stage Total (L/ac)": f"{s['liters']:,} L",
+                "Interval": f"Every {s['interval_days']} days",
+                "Field Guidance": s["tip"],
+            }
+            for s in irrigation_plan["stage_schedule"]
+        ])
+        st.dataframe(water_stage_df, use_container_width=True, hide_index=True)
+        st.info(f"🚿 **Drainage & Water Demand ({irrigation_plan['demand_level']}):** {irrigation_plan['drainage_note']}")
+
+        # Quick action links to explore SHAP, IPNS & Irrigation Calculator directly from results
+        q1, q2, q3, q4 = st.columns(4)
         with q1:
-            st.button("🔍 Inspect SHAP Explanation →", use_container_width=True, on_click=navigate_to, args=("🔍 Explainable AI (SHAP)",))
+            st.button("🔍 Inspect SHAP →", use_container_width=True, on_click=navigate_to, args=("🔍 Explainable AI (SHAP)",))
         with q2:
-            st.button("⚖️ Plan Organic vs Chemical Split →", use_container_width=True, on_click=navigate_to, args=("⚖️ Natural vs Chemical",))
+            st.button("⚖️ Organic Split →", use_container_width=True, on_click=navigate_to, args=("⚖️ Natural vs Chemical",))
         with q3:
-            st.button("🧪 Run What-If Simulation →", use_container_width=True, on_click=navigate_to, args=("🧪 What-If Simulator",))
+            st.button("💧 Irrigation Planner →", use_container_width=True, on_click=navigate_to, args=("💧 Water & Irrigation",))
+        with q4:
+            st.button("🧪 What-If Sim →", use_container_width=True, on_click=navigate_to, args=("🧪 What-If Simulator",))
 
 
 # 2. EXPLAINABLE AI (SHAP XAI HUB)
@@ -1345,6 +1391,156 @@ elif active_page == "⚖️ Natural vs Chemical":
     st.info(f"🌾 **SDG 2 (Zero Hunger):** {sdg['sdg_2']}")
     st.success(f"♻️ **SDG 12 (Responsible Consumption):** {sdg['sdg_12']}")
     st.warning(f"🌍 **SDG 15 (Life on Land):** {sdg['sdg_15']}")
+
+
+# 3B. SMART CROP WATER SUPPLY & IRRIGATION PLANNER
+elif active_page == "💧 Water & Irrigation":
+    st.markdown("### 💧 Smart Crop Water Supply & Precision Irrigation Planner")
+    st.markdown(
+        "Calibrated to **ICAR / FAO-56** crop water requirements across all **22 crops**. "
+        "Calculate exact **Liters per irrigation cycle**, compare **Drip / Sprinkler / AWD vs. Flood Irrigation**, "
+        "and plan moisture around critical flowering and grain-filling stages."
+    )
+
+    all_crops = sorted(CROP_IRRIGATION_DB.keys())
+    default_crop = (
+        st.session_state.latest_result["crop"]["primary_crop"]
+        if st.session_state.latest_result is not None
+        else "rice"
+    )
+    if default_crop not in all_crops:
+        default_crop = "rice"
+
+    soil_ref = st.session_state.current_soil
+    ctrl1, ctrl2, ctrl3 = st.columns([1.15, 0.95, 1.35])
+    with ctrl1:
+        sel_crop = st.selectbox(
+            "🌱 Select Crop (22 Crops)",
+            all_crops,
+            index=all_crops.index(default_crop),
+            format_func=lambda c: c.capitalize(),
+            key="water_crop_select",
+        )
+    with ctrl2:
+        farm_acres = st.number_input(
+            "📐 Farm Area (Acres)",
+            min_value=0.25,
+            max_value=100.0,
+            value=1.0,
+            step=0.25,
+            key="water_farm_acres",
+        )
+    rec_default_method = CROP_IRRIGATION_DB[sel_crop]["recommended_method"]
+    method_options = list(IRRIGATION_METHOD_EFFICIENCY.keys())
+    with ctrl3:
+        sel_method = st.selectbox(
+            "🚿 Irrigation Method (Compare Efficiency)",
+            method_options,
+            index=method_options.index(rec_default_method),
+            format_func=lambda m: f"{m} ({IRRIGATION_METHOD_EFFICIENCY[m]['badge']})" + (" ★ Recommended" if m == rec_default_method else ""),
+            key="water_method_select",
+        )
+
+    cl1, cl2, cl3, cl4 = st.columns(4)
+    w_rain = cl1.slider("🌧️ Seasonal Rainfall (mm)", 0.0, 1200.0, float(min(1200.0, max(0.0, soil_ref.get("rainfall", 210.0)))), 10.0, key="water_rain_sl")
+    w_temp = cl2.slider("🌡️ Temperature (°C)", 10.0, 45.0, float(min(45.0, max(10.0, soil_ref.get("temperature", 25.0)))), 0.5, key="water_temp_sl")
+    w_hum = cl3.slider("💨 Relative Humidity (%)", 15.0, 99.0, float(min(99.0, max(15.0, soil_ref.get("humidity", 70.0)))), 1.0, key="water_hum_sl")
+    w_oc = cl4.slider("🌿 Soil Organic Carbon (%)", 0.2, 2.5, float(min(2.5, max(0.2, soil_ref.get("organic_carbon", 0.75)))), 0.05, key="water_oc_sl")
+
+    plan = calculate_crop_irrigation_plan(
+        crop_key=sel_crop,
+        rainfall_mm=w_rain,
+        temperature_c=w_temp,
+        humidity_pct=w_hum,
+        farm_acres=farm_acres,
+        organic_carbon=w_oc,
+        selected_method=sel_method,
+    )
+
+    st.markdown(f"""
+<div class="metric-card" style="border-left-color:{plan['demand_color']}; background:linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%); margin-top:8px;">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+  <div>
+    <h4 style="margin:0; color:#0369a1;">💧 {sel_crop.capitalize()} — {plan['water_class']}</h4>
+    <div style="font-size:0.9rem; color:#334155; margin-top:3px;">
+      Method: <b>{plan['selected_method']} ({plan['method_efficiency_pct']}% efficiency)</b> &nbsp;|&nbsp;
+      Climate ET₀ Factor: <b>{plan['climate_factor']}×</b> &nbsp;|&nbsp;
+      Farm Area: <b>{plan['farm_acres']} acre(s)</b>
+    </div>
+  </div>
+  <span style="background:{plan['demand_color']}; color:#ffffff; padding:5px 12px; border-radius:999px; font-size:0.84rem; font-weight:700;">
+    {plan['demand_level']}
+  </span>
+</div>
+</div>
+""", unsafe_allow_html=True)
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Daily Water Needed", f"{plan['liters_per_day']:,} L / day", f"Peak stage: {plan['peak_liters_per_day']:,} L/day ({plan['farm_acres']} ac)")
+    k2.metric("Pump Volume per Cycle", f"{plan['liters_per_cycle']:,} L", f"Every {plan['interval_days']} days (~{plan['estimated_cycles']} cycles)")
+    k3.metric("Net Irrigation Depth", f"{plan['net_irrigation_mm']} mm", f"Need {plan['adjusted_need_mm']} mm − Rain {plan['effective_rainfall_mm']} mm")
+    k4.metric("Water Saved vs Flood", f"{plan['water_saved_pct']}%", f"{plan['water_saved_liters']:,} L saved / season")
+
+    col_w_chart, col_w_info = st.columns([1.15, 1])
+    with col_w_chart:
+        st.markdown("#### 📊 Seasonal Water Usage: Selected Method vs. Flood Irrigation")
+        fig_w, ax_w = plt.subplots(figsize=(5.8, 3.1))
+        labels_w = ["Traditional Flood\n(55% Eff.)", f"{plan['selected_method']}\n({plan['method_efficiency_pct']}% Eff.)"]
+        vals_kl = [round(plan["flood_liters_season"] / 1000.0, 1), round(plan["total_liters_season"] / 1000.0, 1)]
+        bars_w = ax_w.bar(labels_w, vals_kl, color=["#94a3b8", "#0284c7"], width=0.52)
+        ax_w.set_ylabel("Total Water Pumped (Thousand Liters / kL)")
+        max_kl = max(vals_kl) if vals_kl else 1.0
+        ax_w.set_ylim(0, max_kl * 1.24)
+        ax_w.spines["top"].set_visible(False)
+        ax_w.spines["right"].set_visible(False)
+        for b_obj, v_kl in zip(bars_w, vals_kl):
+            ax_w.text(b_obj.get_x() + b_obj.get_width() / 2.0, v_kl + max_kl * 0.03, f"{v_kl:,.1f} kL", ha="center", fontweight="bold", fontsize=9.5)
+        plt.tight_layout()
+        st.pyplot(fig_w)
+        plt.close(fig_w)
+
+    with col_w_info:
+        st.markdown("#### 🚿 Drainage & Soil Moisture Advisory")
+        st.info(f"**Best Method for {sel_crop.capitalize()}:** {plan['recommended_method']}\n\n{plan['drainage_note']}")
+        st.success(
+            f"**Total Season Supply ({plan['farm_acres']} ac):** {plan['total_liters_season']:,} Liters "
+            f"({plan['total_liters_season'] / 1000.0:,.1f} kL) across ~{plan['estimated_cycles']} watering cycles."
+        )
+        if w_oc >= 0.80:
+            st.caption("🌿 High Soil Organic Carbon (≥0.8%) detected — applied a 5% water-retention credit to crop water demand.")
+        elif w_oc < 0.45:
+            st.caption("⚠️ Low Soil Organic Carbon (<0.45%) reduces water-holding capacity; adding FYM/Vermicompost helps retain moisture.")
+
+    st.markdown(f"#### 📅 Growth-Stage Watering Schedule for {sel_crop.capitalize()} ({plan['farm_acres']} acre)")
+    stage_table_df = pd.DataFrame([
+        {
+            "Growth Stage": s["stage"],
+            "Crop Window": s["day_window"],
+            "Priority": s["priority"],
+            f"Liters / Day ({plan['farm_acres']} ac)": f"{s['liters_per_day']:,} L/day",
+            f"Stage Total ({plan['farm_acres']} ac)": f"{s['liters']:,} L",
+            "Net Depth (mm)": s["water_mm"],
+            "Interval": f"Every {s['interval_days']} days",
+            "Agronomic Moisture Tip": s["tip"],
+        }
+        for s in plan["stage_schedule"]
+    ])
+    st.dataframe(stage_table_df, use_container_width=True, hide_index=True)
+
+    with st.expander("📋 Compare Water Requirements Across All 22 Crops (ICAR / FAO-56 Reference)"):
+        all_ref_rows = []
+        for ck in all_crops:
+            sp = CROP_IRRIGATION_DB[ck]
+            ref_p = calculate_crop_irrigation_plan(ck, rainfall_mm=w_rain, temperature_c=w_temp, humidity_pct=w_hum, farm_acres=farm_acres, organic_carbon=w_oc)
+            all_ref_rows.append({
+                "Crop": ck.capitalize(),
+                "Water Demand Class": sp["water_class"],
+                f"Avg Liters / Day ({farm_acres} ac)": f"{ref_p['liters_per_day']:,} L/day",
+                "Seasonal Need (mm)": f"{sp['water_need_mm'][0]}–{sp['water_need_mm'][1]} mm",
+                "Recommended Method": sp["recommended_method"],
+                "Base Interval": f"Every {sp['interval_days']} days",
+            })
+        st.dataframe(pd.DataFrame(all_ref_rows), use_container_width=True, hide_index=True)
 
 
 # 4. WHAT-IF SCENARIO SIMULATOR
