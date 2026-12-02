@@ -668,8 +668,9 @@ if is_admin:
         "🧪 Soil Lab Directory",
         "⚙️ System & Model Health"
     ]
+    ALL_ADMIN_PAGES = ADMIN_PAGES + ["👤 Admin Profile"]
 
-    if "admin_page" not in st.session_state or st.session_state.admin_page not in ADMIN_PAGES:
+    if "admin_page" not in st.session_state or st.session_state.admin_page not in ALL_ADMIN_PAGES:
         st.session_state.admin_page = "📊 Overview & Analytics"
 
     def navigate_admin(page_name: str):
@@ -677,12 +678,30 @@ if is_admin:
 
     with st.sidebar:
         st.markdown(LOGO_SIDEBAR_HTML, unsafe_allow_html=True)
-        st.warning(f"🛡️ **{u['full_name']}**\n\nSystem Administrator")
-        st.caption(f"Role: **{u['role']}**\n\n✉️ `{u.get('email', '')}`")
-        if st.button("🚪 Log Out", type="secondary", use_container_width=True, key="admin_logout_btn"):
-            st.session_state.auth_user = None
-            st.session_state.portal_page = "🔐 Sign In / Register"
-            st.rerun()
+        st.markdown(f"""
+<div style="background:#fff8e1; border:1px solid #ffe082; border-radius:10px; padding:10px 12px; margin-bottom:10px;">
+<div style="font-weight:700; color:#e65100; font-size:0.95rem;">🛡️ {u['full_name']}</div>
+<div style="font-size:0.8rem; color:#5d4037; margin-top:2px;">System Administrator</div>
+</div>
+""", unsafe_allow_html=True)
+
+        adm_p1, adm_p2 = st.columns(2, gap="small")
+        with adm_p1:
+            adm_prof_type = "primary" if st.session_state.admin_page == "👤 Admin Profile" else "secondary"
+            st.button(
+                "👤 Profile",
+                key="nav_admin_profile",
+                use_container_width=True,
+                type=adm_prof_type,
+                on_click=navigate_admin,
+                args=("👤 Admin Profile",)
+            )
+        with adm_p2:
+            if st.button("🚪 Log Out", type="secondary", use_container_width=True, key="admin_logout_btn"):
+                st.session_state.auth_user = None
+                st.session_state.admin_page = "📊 Overview & Analytics"
+                st.session_state.portal_page = "🔐 Sign In / Register"
+                st.rerun()
 
         st.markdown("---")
         st.markdown("### 🛡️ **Admin Console**")
@@ -716,13 +735,16 @@ if is_admin:
 </div>
 """, unsafe_allow_html=True)
 
-    render_admin_section(
-        section=active_admin_page,
-        auth_mgr=auth_mgr,
-        db=db,
-        models_dir=os.path.join(BASE_DIR, "models"),
-        emailjs_config=EMAILJS_CONFIG
-    )
+    if active_admin_page == "👤 Admin Profile":
+        render_user_profile(auth_mgr, u, is_admin_profile=True)
+    else:
+        render_admin_section(
+            section=active_admin_page,
+            auth_mgr=auth_mgr,
+            db=db,
+            models_dir=os.path.join(BASE_DIR, "models"),
+            emailjs_config=EMAILJS_CONFIG
+        )
 
     st.stop()
 

@@ -708,12 +708,16 @@ scientific, and eco-friendly action plan in seconds.
             )
 
 
-def render_user_profile(auth_mgr, user: Dict[str, Any]):
-    """Render self-service User Profile & Account Settings page (edit profile & change password)."""
-    st.markdown("### 👤 My Profile & Account Settings")
+def render_user_profile(auth_mgr, user: Dict[str, Any], is_admin_profile: bool = False):
+    """Render self-service Profile & Account Settings page for both Farmers/Users and System Admins."""
+    is_admin_acct = is_admin_profile or (user.get("role") == "System Admin")
+    if is_admin_acct:
+        st.markdown("### 🛡️ Admin Profile & Account Settings")
+    else:
+        st.markdown("### 👤 My Profile & Account Settings")
     created_str = str(user.get("created_at", ""))[:10]
     st.markdown(
-        f"Manage your personal details, agro-ecological region, and account security for **`@{user.get('username', '')}`**"
+        f"Manage your personal details, location, and account security for **`@{user.get('username', '')}`**"
         + (f" &bull; Member since `{created_str}`" if created_str else "")
         + "."
     )
@@ -727,7 +731,7 @@ def render_user_profile(auth_mgr, user: Dict[str, Any]):
 
     with prof_c1:
         with st.container(border=False, key="user_profile_left_card"):
-            st.markdown("#### ✏️ Personal Details & Location")
+            st.markdown("#### ✏️ Administrator Details & Location" if is_admin_acct else "#### ✏️ Personal Details & Location")
             uid = user.get("id")
             role_options = [
                 "Farmer / Cultivator",
@@ -742,7 +746,11 @@ def render_user_profile(auth_mgr, user: Dict[str, Any]):
             st.text_input("Username (cannot be changed)", value=user.get("username", ""), disabled=True, key=f"prof_user_{uid}")
             p_name = st.text_input("Full Name *", value=user.get("full_name", ""), placeholder="Enter your full name", key=f"prof_name_{uid}")
             p_email = st.text_input("Email Address *", value=user.get("email", ""), placeholder="Enter your email address", key=f"prof_email_{uid}")
-            p_role = st.selectbox("Role", role_options, index=role_options.index(current_role), key=f"prof_role_{uid}")
+            if is_admin_acct:
+                st.text_input("Role (locked for Admin governance)", value="System Admin", disabled=True, key=f"prof_role_admin_{uid}")
+                p_role = "System Admin"
+            else:
+                p_role = st.selectbox("Role", role_options, index=role_options.index(current_role), key=f"prof_role_{uid}")
 
             states_options = ["Not Specified"] + sorted(STATE_DISTRICT_REGION_MAP.keys())
             saved_state = user.get("state", "") or "Not Specified"
@@ -829,6 +837,12 @@ def render_user_profile(auth_mgr, user: Dict[str, Any]):
                             st.success(f"✅ {msg}")
                         else:
                             st.error(f"❌ {msg}")
+            if is_admin_acct:
+                st.info(
+                    "🛡️ **Admin Security Policy:** Persistent 7-day Remember-Me browser cookies are "
+                    "disabled for System Admin accounts. Your role stays locked to `System Admin` to "
+                    "prevent accidental lockout."
+                )
 
 
 def render_about_section(unlocked_hint: bool = False):
