@@ -151,7 +151,6 @@ intelligent_crop_fertilizer_system/
 
 ## 👤 Author
 **Sanjay Devaraj Hegde**  
-Dept. of MCA, RNS Institute of Technology, Bengaluru
 - GitHub: [@slvp89](https://github.com/slvp89)
 - LinkedIn: [sanjay-hegde](https://linkedin.com/in/sanjay-hegde-702128354)
 - Email: `mid81759@gmail.com`
